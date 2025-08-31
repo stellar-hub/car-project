@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - Car Rental App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .phone-case {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            box-shadow: 
+                0 0 0 8px #1a1a1a,
+                0 0 0 12px #333,
+                0 20px 40px rgba(0,0,0,0.4);
+        }
+        .dynamic-island {
+            background: #000;
+            border-radius: 0 0 20px 20px;
+        }
+        .tab-item {
+            transition: all 0.2s ease;
+        }
+        .tab-item.active {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+        .thumbnail {
+            transition: transform 0.2s ease;
+        }
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+        .progress-indicator {
+            background: linear-gradient(90deg, #3b82f6 60%, #e5e7eb 60%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <!-- Phone Container -->
+    <div class="phone-case w-96 h-[700px] rounded-[3rem] p-2 relative">
+        <!-- Phone Screen -->
+        <div class="bg-white w-full h-full rounded-[2.5rem] overflow-hidden relative">
+            <!-- dynamic-island -->
+            <div class="dynamic-island absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 z-10"></div>
+            
+            <!-- Status Bar -->
+            <div class="bg-white text-black px-6 pt-12 pb-4 border-b border-gray-100">
+                <div class="flex justify-between items-center text-sm font-medium">
+                    <span>9:41</span>
+                    <div class="flex items-center space-x-1">
+                        <div class="flex space-x-1">
+                            <div class="w-1 h-1 bg-black rounded-full"></div>
+                            <div class="w-1 h-1 bg-black rounded-full"></div>
+                            <div class="w-1 h-1 bg-black rounded-full"></div>
+                            <div class="w-1 h-1 bg-black rounded-full"></div>
+                        </div>
+                        <i class="fas fa-wifi text-xs"></i>
+                        <div class="w-6 h-3 border border-black rounded-sm">
+                            <div class="w-4 h-1.5 bg-black rounded-sm m-0.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Header -->
+            <div class="bg-white px-6 py-4 flex items-center justify-between border-b border-gray-100">
+                <button onclick="goBack()" class="text-gray-600 text-lg">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="text-lg font-semibold text-gray-800">Car Details</h1>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 text-lg">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                    <button class="heart-btn text-red-500 text-lg" onclick="toggleHeart(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="flex-1 overflow-y-auto">
+                <!-- Car Image Section -->
+                <div class="px-6 py-6">
+                    <div class="text-center mb-4">
+                        <img src="images/jeep.jpg" alt="Toyota Fortuner" class="w-full h-48 object-contain">
+                    </div>
+                    
+                    <!-- Progress Indicator -->
+                    <div class="progress-indicator h-1 rounded-full mb-4"></div>
+                    
+                    <!-- Thumbnail Gallery -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-2">
+                            <div class="thumbnail w-12 h-8 bg-gray-200 rounded cursor-pointer">
+                                <img src="images/left-facing-car.jpg" alt="View 1" class="w-full h-full object-cover rounded">
+                            </div>
+                            <div class="thumbnail w-12 h-8 bg-gray-200 rounded cursor-pointer">
+                                <img src="images/partially-right-facing-car.jpg" alt="View 2" class="w-full h-full object-cover rounded">
+                            </div>
+                            <div class="thumbnail w-12 h-8 bg-gray-200 rounded cursor-pointer">
+                                <img src="images/boot-facing-left.jpg" alt="View 3" class="w-full h-full object-cover rounded">
+                            </div>
+                            <div class="thumbnail w-12 h-8 bg-gray-200 rounded cursor-pointer">
+                                <img src="images/right-facing-car.jpg" alt="View 4" class="w-full h-full object-cover rounded">
+                            </div>
+                            <div class="thumbnail w-12 h-8 bg-gray-200 rounded cursor-pointer">
+                                <img src="images/front-facing-car.jpg" alt="View 5" class="w-full h-full object-cover rounded">
+                            </div>
+                        </div>
+                        <div class="bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                            +10
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Info Section -->
+                <div class="px-6 pb-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">SUV</span>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                            <span class="text-sm text-gray-600">4.9</span>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Toyota Fortuner Legender</h2>
+                    
+                    <!-- Tab Navigation -->
+                    <div class="flex border-b border-gray-200 mb-4">
+                        <button class="tab-item active px-4 py-2 text-sm font-medium" onclick="setActiveTab(this, 'about')">About</button>
+                        <button class="tab-item px-4 py-2 text-sm font-medium text-gray-500" onclick="setActiveTab(this, 'gallery')">Gallery</button>
+                        <button class="tab-item px-4 py-2 text-sm font-medium text-gray-500" onclick="setActiveTab(this, 'review')">Review</button>
+                    </div>
+                    
+                    <!-- Tab Content -->
+                    <div id="about-content" class="tab-content">
+                        <!-- Rent Partner -->
+                        <div class="mb-6">
+                            <h3 class="text-sm font-semibold text-gray-800 mb-3">Rent Partner</h3>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="images/jennydoe.jpg" alt="Jenny Doe" class="w-10 h-10 rounded-full mr-3">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Jenny Doe</p>
+                                        <p class="text-xs text-gray-500">Owner</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-comment text-xs"></i>
+                                    </button>
+                                    <button class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-phone text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- About -->
+                        <div class="mb-6">
+                            <h3 class="text-sm font-semibold text-gray-800 mb-3">About</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div id="gallery-content" class="tab-content hidden">
+                        <p class="text-sm text-gray-600">Gallery content would go here...</p>
+                    </div>
+                    
+                    <div id="review-content" class="tab-content hidden">
+                        <p class="text-sm text-gray-600">Review content would go here...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Section -->
+            <div class="bg-white border-t border-gray-100 px-6 py-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Price</p>
+                        <div class="flex items-baseline">
+                            <span class="text-2xl font-bold text-gray-800">$1250.00</span>
+                            <span class="text-sm text-gray-500 ml-1">/hr</span>
+                        </div>
+                    </div>
+                    <button class="bg-blue-500 text-white px-8 py-3 rounded-xl font-medium">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="car-details.js"></script>
+</body>
+</html>
